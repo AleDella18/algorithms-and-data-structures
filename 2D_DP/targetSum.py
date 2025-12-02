@@ -1,0 +1,20 @@
+def findTargetSumWays(nums,target):
+    dp = {}
+
+    def backtrack(i,total):
+        if i==len(nums):
+            return 1 if total==target else 0
+        
+        if (i,total) in dp:
+            return dp[(i,total)]
+        
+        dp[(i,total)] = backtrack(i+1, total+nums[i])+ backtrack(i+1, total-nums[i])
+
+        return dp[(i,total)]
+    
+    backtrack(0,0)
+
+#test 1
+findTargetSumWays([2,2,2],2)
+
+
